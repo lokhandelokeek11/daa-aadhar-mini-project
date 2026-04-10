@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  Database, 
-  GitFork, 
-  Search, 
-  Settings, 
-  BarChart3, 
-  Info, 
-  ShieldCheck, 
-  ArrowRight, 
-  UserPlus, 
+import {
+  Database,
+  GitFork,
+  Search,
+  Settings,
+  BarChart3,
+  Info,
+  ShieldCheck,
+  ArrowRight,
+  UserPlus,
   AlertCircle,
   Menu,
   ChevronRight,
@@ -25,6 +25,7 @@ import {
   Layers
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import CodeVisualizer from './CodeVisualizer';
 
 // --- Sample Data ---
 const INITIAL_RECORDS = [
@@ -54,7 +55,7 @@ function App() {
   const [isLanding, setIsLanding] = useState(true);
   const [currentStep, setCurrentStep] = useState(1);
   const [records, setRecords] = useState(INITIAL_RECORDS);
-  
+
   // Visualizer State
   const [vizState, setVizState] = useState({
     isRunning: false,
@@ -78,21 +79,21 @@ function App() {
 
   const ControlPanel = ({ onRun, onNext, onReset, canRun = true, canNext = true }) => (
     <div className="flex items-center gap-3 bg-[#111318] p-4 rounded-2xl border border-[#242830] mb-8 shadow-2xl">
-      <button 
+      <button
         onClick={onRun}
         disabled={vizState.isRunning || !canRun}
         className="flex items-center gap-2 px-6 py-2 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-30 text-white rounded-xl font-bold transition-all"
       >
         <Play className="w-4 h-4" /> Run Algorithm
       </button>
-      <button 
+      <button
         onClick={onNext}
         disabled={!canNext}
         className="flex items-center gap-2 px-6 py-2 bg-[#242830] hover:bg-[#2e3440] disabled:opacity-30 text-gray-300 rounded-xl font-bold border border-[#2e3440] transition-all"
       >
         <SkipForward className="w-4 h-4" /> Next Step
       </button>
-      <button 
+      <button
         onClick={onReset}
         className="flex items-center gap-2 px-6 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-500 rounded-xl font-bold border border-rose-500/20 transition-all ml-auto"
       >
@@ -107,7 +108,7 @@ function App() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/20 rounded-full blur-[120px]" />
       </div>
 
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className="relative z-10 flex flex-col items-center max-w-4xl"
@@ -124,15 +125,15 @@ function App() {
         <h1 className="text-6xl md:text-8xl font-black text-white mb-8 tracking-tighter leading-[0.9]">
           AADHAAR <br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400">
-             DEDUPLICATION
+            DEDUPLICATION
           </span>
         </h1>
-        
+
         <p className="text-gray-400 text-lg md:text-xl font-mono mb-12 max-w-xl">
-           Advanced visual explorer for Divide & Conquer matching architectures.
+          Advanced visual explorer for Divide & Conquer matching architectures.
         </p>
-        
-        <button 
+
+        <button
           onClick={() => setIsLanding(false)}
           className="flex items-center gap-3 group px-12 py-5 bg-white text-black font-black rounded-2xl hover:bg-cyan-500 hover:text-white transition-all shadow-2xl shadow-white/5 text-xl uppercase tracking-tighter"
         >
@@ -158,7 +159,7 @@ function App() {
         </div>
         <div className="flex gap-4">
           <button onClick={() => setRecords(INITIAL_RECORDS)} className="px-5 py-2 bg-cyan-600 text-white rounded-xl font-bold text-sm">Load Java Samples</button>
-          <button onClick={() => setRecords([...records, { id: records.length+1, name: "New Entry", dob: "1995-01-01", address: "Remote", phone: "0000"}])} className="px-5 py-2 bg-[#242830] text-white rounded-xl font-bold text-sm border border-[#2e3440]">Add Record</button>
+          <button onClick={() => setRecords([...records, { id: records.length + 1, name: "New Entry", dob: "1995-01-01", address: "Remote", phone: "0000" }])} className="px-5 py-2 bg-[#242830] text-white rounded-xl font-bold text-sm border border-[#2e3440]">Add Record</button>
         </div>
       </div>
       <div className="bg-[#111318] rounded-3xl border border-[#242830] overflow-hidden max-h-[500px] overflow-y-auto custom-scrollbar">
@@ -196,10 +197,10 @@ function App() {
         const right = data.slice(mid);
         return [{ data, depth }, ...getLevels(left, depth + 1), ...getLevels(right, depth + 1)];
       };
-      
+
       const full = getLevels(records);
       const filtered = [];
-      for(let d=0; d<=2; d++) {
+      for (let d = 0; d <= 2; d++) {
         filtered.push(full.filter(l => l.depth === d));
       }
       return filtered;
@@ -207,7 +208,7 @@ function App() {
 
     return (
       <div className="space-y-6 animate-slide-up">
-        <ControlPanel 
+        <ControlPanel
           onRun={() => setVizState({ ...vizState, isRunning: true, stepIndex: 1 })}
           onNext={() => setVizState({ ...vizState, stepIndex: Math.min(vizState.stepIndex + 1, 2) })}
           onReset={resetViz}
@@ -219,10 +220,10 @@ function App() {
           {levels.map((level, lIndex) => (
             <div key={lIndex} className={`flex justify-center gap-12 w-full transition-all duration-700 ${lIndex > vizState.stepIndex ? 'opacity-0 scale-95 blur-sm' : 'opacity-100 scale-100'}`}>
               {level.map((part, pIndex) => (
-                <motion.div 
+                <motion.div
                   initial={{ y: -20, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  key={pIndex} 
+                  key={pIndex}
                   className={`bg-[#111318] p-6 rounded-3xl border-2 transition-all ${lIndex === vizState.stepIndex ? 'border-cyan-500 shadow-lg shadow-cyan-500/20' : 'border-[#242830]'}`}
                 >
                   <div className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-2 flex items-center gap-2">
@@ -255,12 +256,12 @@ function App() {
     ];
 
     const currentScore = fields.slice(0, vizState.stepIndex).reduce((acc, f) => acc + (f.check() ? 1 : 0), 0);
-    const isMatched = vizState.stepIndex > 0 && fields[vizState.stepIndex-1].check();
+    const isMatched = vizState.stepIndex > 0 && fields[vizState.stepIndex - 1].check();
     const isFinished = vizState.stepIndex === 4;
 
     return (
       <div className="space-y-6 animate-slide-up">
-        <ControlPanel 
+        <ControlPanel
           onRun={() => setVizState({ ...vizState, isRunning: true, stepIndex: 1 })}
           onNext={() => setVizState({ ...vizState, stepIndex: Math.min(vizState.stepIndex + 1, 4) })}
           onReset={resetViz}
@@ -281,7 +282,7 @@ function App() {
                 </div>
               </div>
             ))}
-            
+
             <div className="bg-[#111318] p-8 rounded-3xl border border-[#242830] text-center">
               <div className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">Similarity Score</div>
               <div className={`text-6xl font-bold transition-all ${currentScore >= 3 ? 'text-rose-500' : 'text-cyan-400'}`}>{currentScore}</div>
@@ -294,34 +295,31 @@ function App() {
             {fields.map((f, i) => {
               const status = i < vizState.stepIndex ? (f.check() ? 'MATCH' : 'FAIL') : 'PENDING';
               return (
-                <motion.div 
+                <motion.div
                   key={f.id}
                   animate={i === vizState.stepIndex - 1 ? { scale: [1, 1.02, 1] } : {}}
-                  className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${
-                    i === vizState.stepIndex - 1 ? 'border-cyan-500 bg-cyan-500/5' : 
-                    i < vizState.stepIndex ? 'border-[#242830] opacity-100' : 'border-[#242830] opacity-30 shadow-none'
-                  }`}
+                  className={`flex items-center justify-between p-4 rounded-xl border-2 transition-all ${i === vizState.stepIndex - 1 ? 'border-cyan-500 bg-cyan-500/5' :
+                      i < vizState.stepIndex ? 'border-[#242830] opacity-100' : 'border-[#242830] opacity-30 shadow-none'
+                    }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                      status === 'MATCH' ? 'bg-green-500/20 text-green-500' : 
-                      status === 'FAIL' ? 'bg-rose-500/20 text-rose-500' : 'bg-gray-800 text-gray-500'
-                    }`}>
+                    <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${status === 'MATCH' ? 'bg-green-500/20 text-green-500' :
+                        status === 'FAIL' ? 'bg-rose-500/20 text-rose-500' : 'bg-gray-800 text-gray-500'
+                      }`}>
                       {status === 'MATCH' ? <Check className="w-3 h-3" /> : status === 'FAIL' ? <X className="w-3 h-3" /> : i + 1}
                     </span>
                     <span className="text-sm font-medium text-gray-300">{f.label}</span>
                   </div>
-                  <span className={`text-[10px] font-bold font-mono ${
-                    status === 'MATCH' ? 'text-green-500' : 
-                    status === 'FAIL' ? 'text-rose-500' : 'text-gray-600'
-                  }`}>{status}</span>
+                  <span className={`text-[10px] font-bold font-mono ${status === 'MATCH' ? 'text-green-500' :
+                      status === 'FAIL' ? 'text-rose-500' : 'text-gray-600'
+                    }`}>{status}</span>
                 </motion.div>
               );
             })}
 
             {isFinished && currentScore >= 3 && (
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.9 }} 
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="mt-6 p-6 bg-rose-500/90 text-white rounded-2xl text-center font-black uppercase tracking-tighter text-xl shadow-xl shadow-rose-900/40"
               >
@@ -342,7 +340,7 @@ function App() {
 
     return (
       <div className="space-y-6 animate-slide-up">
-        <ControlPanel 
+        <ControlPanel
           onRun={() => setVizState({ ...vizState, isRunning: true, stepIndex: 1 })}
           onNext={() => setVizState({ ...vizState, stepIndex: 2 })}
           onReset={resetViz}
@@ -356,7 +354,7 @@ function App() {
               <div className="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4">Comparison Matrix Visualizer</div>
               <div className="grid grid-cols-10 gap-2 p-6 bg-[#111318] rounded-3xl border border-[#242830]">
                 {Array.from({ length: 100 }).map((_, i) => (
-                  <motion.div 
+                  <motion.div
                     key={i}
                     animate={vizState.stepIndex >= 1 && i > optimizedComp ? { opacity: 0, scale: 0 } : { opacity: 0.4, scale: 1 }}
                     transition={{ delay: i * 0.005 }}
@@ -415,7 +413,7 @@ function App() {
 
     return (
       <div className="space-y-6 animate-slide-up">
-        <ControlPanel 
+        <ControlPanel
           onRun={() => setVizState({ ...vizState, isRunning: true, stepIndex: 1 })}
           onNext={() => setVizState({ ...vizState, stepIndex: Math.min(vizState.stepIndex + 1, steps.length) })}
           onReset={resetViz}
@@ -426,8 +424,8 @@ function App() {
         <div className="bg-[#111318] p-12 rounded-[40px] border border-[#242830] min-h-[400px] flex flex-col items-center justify-center gap-6">
           <AnimatePresence>
             {steps.slice(0, vizState.stepIndex).map((s, i) => (
-              <motion.div 
-                key={i} 
+              <motion.div
+                key={i}
                 initial={{ opacity: 0, y: 20, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 className={`text-2xl md:text-4xl font-mono transition-all ${i === vizState.stepIndex - 1 ? 'text-cyan-400 font-black' : 'text-gray-600 font-light'}`}
@@ -443,6 +441,8 @@ function App() {
   };
 
   const Step6NP = () => {
+    const [activeTab, setActiveTab] = useState('analysis'); // 'analysis' or 'visualizer'
+
     const cards = [
       { title: "Quadratic Explosion", desc: "Naive comparisons grow at N². For millions of records, this becomes computationally infeasible." },
       { title: "Verification Complexity", desc: "While finding duplicates is hard, verifying if two records are duplicates is easy (P-class)." },
@@ -450,29 +450,74 @@ function App() {
     ];
 
     return (
-      <div className="space-y-6 animate-slide-up">
-        <ControlPanel 
-          onRun={() => setVizState({ ...vizState, isRunning: true, stepIndex: 1 })}
-          onNext={() => setVizState({ ...vizState, stepIndex: Math.min(vizState.stepIndex + 1, cards.length) })}
-          onReset={resetViz}
-          canRun={vizState.stepIndex === 0}
-          canNext={vizState.stepIndex > 0 && vizState.stepIndex < cards.length}
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {cards.map((c, i) => (
-            <motion.div 
-              key={i}
-              initial={false}
-              animate={i < vizState.stepIndex ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.9 }}
-              className={`p-8 rounded-[32px] border-2 transition-all h-[300px] flex flex-col justify-center text-center ${i === vizState.stepIndex - 1 ? 'border-amber-500 bg-amber-500/5 shadow-xl shadow-amber-500/10' : 'border-[#242830]'}`}
-            >
-              <div className="w-12 h-12 bg-[#0a0c10] rounded-2xl flex items-center justify-center text-amber-500 mx-auto mb-6 border border-[#242830]">{i + 1}</div>
-              <h4 className="text-xl font-bold text-white mb-4">{c.title}</h4>
-              <p className="text-gray-500 text-sm leading-relaxed">{c.desc}</p>
-            </motion.div>
-          ))}
+      <div className="space-y-8 animate-slide-up">
+        {/* Sub-Tabs Toggle */}
+        <div className="flex gap-2 p-1.5 bg-[#111318] rounded-2xl border border-[#242830] w-fit mx-auto shadow-2xl">
+          <button
+            onClick={() => setActiveTab('analysis')}
+            className={`px-8 py-2.5 rounded-xl font-bold text-sm transition-all ${
+              activeTab === 'analysis'
+                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-600/20'
+                : 'text-gray-500 hover:text-gray-300'
+            }`}
+          >
+            Theoretical Analysis
+          </button>
+          <button
+            onClick={() => setActiveTab('visualizer')}
+            className={`px-8 py-2.5 rounded-xl font-bold text-sm transition-all ${
+              activeTab === 'visualizer'
+                ? 'bg-cyan-600 text-white shadow-lg shadow-cyan-600/20'
+                : 'text-gray-500 hover:text-gray-300'
+            }`}
+          >
+            Code Visualizer
+          </button>
         </div>
+
+        <AnimatePresence mode="wait">
+          {activeTab === 'analysis' ? (
+            <motion.div
+              key="analysis"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="space-y-6"
+            >
+              <ControlPanel
+                onRun={() => setVizState({ ...vizState, isRunning: true, stepIndex: 1 })}
+                onNext={() => setVizState({ ...vizState, stepIndex: Math.min(vizState.stepIndex + 1, cards.length) })}
+                onReset={resetViz}
+                canRun={vizState.stepIndex === 0}
+                canNext={vizState.stepIndex > 0 && vizState.stepIndex < cards.length}
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {cards.map((c, i) => (
+                  <motion.div
+                    key={i}
+                    initial={false}
+                    animate={i < vizState.stepIndex ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.9 }}
+                    className={`p-8 rounded-[32px] border-2 transition-all h-[300px] flex flex-col justify-center text-center ${i === vizState.stepIndex - 1 ? 'border-amber-500 bg-amber-500/5 shadow-xl shadow-amber-500/10' : 'border-[#242830]'}`}
+                  >
+                    <div className="w-12 h-12 bg-[#0a0c10] rounded-2xl flex items-center justify-center text-amber-500 mx-auto mb-6 border border-[#242830]">{i + 1}</div>
+                    <h4 className="text-xl font-bold text-white mb-4">{c.title}</h4>
+                    <p className="text-gray-500 text-sm leading-relaxed">{c.desc}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="visualizer"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+            >
+              <CodeVisualizer />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     );
   };
@@ -501,11 +546,10 @@ function App() {
           <button
             key={step.id}
             onClick={() => setCurrentStep(step.id)}
-            className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 ${
-              currentStep === step.id 
-                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5' 
+            className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all duration-300 ${currentStep === step.id
+                ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 shadow-lg shadow-cyan-500/5'
                 : 'text-gray-500 hover:bg-[#111318] hover:text-gray-300'
-            }`}
+              }`}
           >
             <step.icon className={`w-5 h-5 ${currentStep === step.id ? 'text-cyan-400' : 'text-gray-600'}`} />
             <span className="text-sm font-bold tracking-tight">{step.label}</span>
@@ -542,68 +586,68 @@ function App() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-             <div className="bg-[#111318] px-4 py-2 rounded-xl border border-[#242830] text-xs font-mono text-gray-400">
-               FPS: <span className="text-green-500">60.2</span>
-             </div>
-             <button className="p-2 border border-[#242830] rounded-xl text-gray-500 hover:text-white transition-colors hover:bg-white/5"><Settings className="w-5 h-5" /></button>
+            <div className="bg-[#111318] px-4 py-2 rounded-xl border border-[#242830] text-xs font-mono text-gray-400">
+              FPS: <span className="text-green-500">60.2</span>
+            </div>
+            <button className="p-2 border border-[#242830] rounded-xl text-gray-500 hover:text-white transition-colors hover:bg-white/5"><Settings className="w-5 h-5" /></button>
           </div>
         </header>
 
         <main className="flex-1 overflow-y-auto p-12 custom-scrollbar flex flex-col items-center">
           <div className="max-w-6xl w-full pb-20">
             <AnimatePresence mode="wait">
-               <motion.div
-                 key={currentStep}
-                 initial={{ opacity: 0, x: 20 }}
-                 animate={{ opacity: 1, x: 0 }}
-                 exit={{ opacity: 0, x: -20 }}
-                 transition={{ duration: 0.3 }}
-               >
-                 {currentStep === 1 && <Step1Dataset />}
-                 {currentStep === 2 && <Step2DandC />}
-                 {currentStep === 3 && <Step3Backtracking />}
-                 {currentStep === 4 && <Step4Heuristics />}
-                 {currentStep === 5 && <Step5Complexity />}
-                 {currentStep === 6 && <Step6NP />}
-               </motion.div>
+              <motion.div
+                key={currentStep}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.3 }}
+              >
+                {currentStep === 1 && <Step1Dataset />}
+                {currentStep === 2 && <Step2DandC />}
+                {currentStep === 3 && <Step3Backtracking />}
+                {currentStep === 4 && <Step4Heuristics />}
+                {currentStep === 5 && <Step5Complexity />}
+                {currentStep === 6 && <Step6NP />}
+              </motion.div>
             </AnimatePresence>
           </div>
         </main>
       </div>
-      
+
       {/* Visual Overlay - Right Context Panel */}
       <div className="w-96 border-l border-[#242830] bg-[#0a0c10] p-10 hidden 2xl:block overflow-y-auto custom-scrollbar">
         <div className="space-y-10">
           <div>
             <h4 className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">Algorithm Context</h4>
             <div className="bg-[#111318] p-6 rounded-[32px] border border-[#242830] space-y-6">
-               <div className="space-y-2">
-                 <div className="flex justify-between text-xs font-bold text-gray-400"><span>Progress</span><span>{Math.round((currentStep/6)*100)}%</span></div>
-                 <div className="h-1.5 bg-black/40 rounded-full overflow-hidden">
-                    <motion.div initial={{ width: 0 }} animate={{ width: `${(currentStep/6)*100}%` }} className="h-full bg-cyan-500" />
-                 </div>
-               </div>
-               <div className="grid grid-cols-2 gap-4 text-center">
-                  <div className="bg-black/20 p-4 rounded-2xl border border-white/5">
-                    <div className="text-[10px] text-gray-600 font-bold uppercase mb-1">Depth</div>
-                    <div className="text-xl font-bold text-white">4</div>
-                  </div>
-                  <div className="bg-black/20 p-4 rounded-2xl border border-white/5">
-                    <div className="text-[10px] text-gray-600 font-bold uppercase mb-1">Memory</div>
-                    <div className="text-xl font-bold text-white">LOW</div>
-                  </div>
-               </div>
+              <div className="space-y-2">
+                <div className="flex justify-between text-xs font-bold text-gray-400"><span>Progress</span><span>{Math.round((currentStep / 6) * 100)}%</span></div>
+                <div className="h-1.5 bg-black/40 rounded-full overflow-hidden">
+                  <motion.div initial={{ width: 0 }} animate={{ width: `${(currentStep / 6) * 100}%` }} className="h-full bg-cyan-500" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4 text-center">
+                <div className="bg-black/20 p-4 rounded-2xl border border-white/5">
+                  <div className="text-[10px] text-gray-600 font-bold uppercase mb-1">Depth</div>
+                  <div className="text-xl font-bold text-white">4</div>
+                </div>
+                <div className="bg-black/20 p-4 rounded-2xl border border-white/5">
+                  <div className="text-[10px] text-gray-600 font-bold uppercase mb-1">Memory</div>
+                  <div className="text-xl font-bold text-white">LOW</div>
+                </div>
+              </div>
             </div>
           </div>
 
           <div>
-             <h4 className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">Execution Log</h4>
-             <div className="space-y-4 font-mono text-[10px] text-gray-500">
-               <div className="flex gap-3"><span className="text-cyan-500">[FETCH]</span><span>Identity data stream initialized...</span></div>
-               <div className="flex gap-3"><span className="text-green-500">[CORE]</span><span>Molecular hashing engine active...</span></div>
-               <div className="flex gap-3"><span className="text-amber-500">[WARN]</span><span>Duplicate matching sensitivity: HIGH</span></div>
-               <div className="flex gap-3"><span className="text-gray-400 text-opacity-30 italic">-- Monitoring system pulse --</span></div>
-             </div>
+            <h4 className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-6">Execution Log</h4>
+            <div className="space-y-4 font-mono text-[10px] text-gray-500">
+              <div className="flex gap-3"><span className="text-cyan-500">[FETCH]</span><span>Identity data stream initialized...</span></div>
+              <div className="flex gap-3"><span className="text-green-500">[CORE]</span><span>Molecular hashing engine active...</span></div>
+              <div className="flex gap-3"><span className="text-amber-500">[WARN]</span><span>Duplicate matching sensitivity: HIGH</span></div>
+              <div className="flex gap-3"><span className="text-gray-400 text-opacity-30 italic">-- Monitoring system pulse --</span></div>
+            </div>
           </div>
 
           <div className="bg-gradient-to-br from-cyan-500/10 to-transparent p-8 rounded-[40px] border border-cyan-500/20 text-center">

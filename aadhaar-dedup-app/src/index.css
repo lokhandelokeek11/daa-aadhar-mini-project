@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0a0c10;
+  --color-brand-card: #111318;
+  --color-brand-border: #242830;
+  --color-brand-accent-green: #4ade80;
+  --color-brand-accent-cyan: #22d3ee;
+  --color-brand-accent-red: #f87171;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+:root {
+  background-color: var(--color-brand-bg);
+  color: #e8eaf0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242830;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e3440;
+}
+
+/* Glow Effects */
+.glow-green:hover {
+  box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+}
+
+.glow-cyan:hover {
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+}
+
+/* Animations */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out forwards;
+}
